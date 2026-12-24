@@ -14,11 +14,11 @@ if(window.FB?.apiKey){
 }else $('login').hidden=false;
 const WHY={'auth/network-request-failed':'ماكو إنترنت. أول دخول يحتاج إنترنت، وبعدها يفتح بدونه.','auth/too-many-requests':'محاولات هواية. انتظر شوية وجرب.'};
 $('login').onsubmit=async e=>{e.preventDefault();const b=$('lgo');b.disabled=true;$('lerr').textContent='';
-  try{await auth.signInWithEmailAndPassword($('lmail').value.trim(),$('lpass').value);$('lpass').value=''}catch(x){$('lerr').textContent=!auth?'التطبيق بعده ما مربوط.':WHY[x.code]||'الإيميل أو كلمة السر غلط.'}b.disabled=false};
+  try{await auth.signInWithEmailAndPassword($('lmail').value.trim().toLowerCase().replace(/^[^@]+$/,'$&@hojozat.example'),$('lpass').value);$('lpass').value=''}catch(x){$('lerr').textContent=!auth?'التطبيق بعده ما مربوط.':WHY[x.code]||'اسم الدخول أو كلمة السر غلط.'}b.disabled=false};
 $('leave').onclick=async()=>{
   const waiting=(ls.get('outbox')||[]).length;
   if(waiting)return window.say('أكو حجوزات بعدها ما مرفوعة. انتظر الإنترنت وبعدها اطلع.');
-  if(!await window.sure('تطلع من حسابك؟','تحتاج الإيميل وكلمة السر وإنترنت حتى تدخل مرة ثانية.','إي، اطلع'))return;
+  if(!await window.sure('تطلع من حسابك؟','تحتاج اسم الدخول وكلمة السر وإنترنت حتى تدخل مرة ثانية.','إي، اطلع'))return;
   await auth.signOut();for(const k of['bookings','owner','outbox'])localStorage.removeItem(k);await idb('readwrite',s=>s.clear()).catch(()=>{});location.reload()};
 
 const snap=d=>({id:d.id,exists:d.exists,data:()=>d.data(),metadata:d.metadata}),server={source:'server'};
