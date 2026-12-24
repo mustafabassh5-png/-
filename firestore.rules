@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function owner() { return request.auth != null && request.auth.token.email == 'OWNER_EMAIL'; }
+    function staff() { return owner() || (request.auth != null && request.auth.token.email == 'WORKER_EMAIL'); }
+    match /bookings/{id} { allow read, create, update: if staff(); allow delete: if owner(); }
+    match /photos/{id} { allow read, create, delete: if staff(); }
+    match /owner/{id} { allow read: if owner(); }
+  }
+}

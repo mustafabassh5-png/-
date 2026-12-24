@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>حجوزات أزياء مصطفى</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#1f3fe0"><meta name="apple-mobile-web-app-title" content="الحجوزات"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Alexandria;src:url(alexandria-arabic-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:Alexandria;src:url(alexandria-latin-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0f);--ink:light-dark(#111114,#f5f5f7);--soft:light-dark(#f4f4f2,#1a1a1f);--mute:light-dark(#62626b,#a5a5b0);--line:light-dark(#e2e2df,#303038);--act:light-dark(#1f3fe0,#a9b7ff);--on:light-dark(#fff,#0a1240);--main:#1f3fe0;--hot:light-dark(#ffe1d6,#5a2413);--hoton:light-dark(#a32a00,#ffc9b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;margin:0;font-weight:700}
+header{padding:16px max(16px,4vw) 0;max-width:1240px;margin:auto}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+h1{font-size:18px;font-weight:500;color:var(--mute)}h2{font-size:clamp(28px,6vw,38px)}h3{font-size:18px}form h2,form h3{font-size:22px}
+nav{display:flex;gap:8px;margin-top:12px}
+nav button{display:flex;align-items:center;gap:8px;border:0;border-radius:99px;color:var(--mute);padding:10px 18px;position:relative}
+nav button[aria-selected=true]{background:var(--act);color:var(--on);font-weight:600}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav b{background:#d93600;color:#fff;border-radius:99px;min-width:22px;padding:0 6px;font-size:13px;line-height:22px;text-align:center}
+main{max-width:1240px;margin:auto;padding:20px max(16px,4vw) 60px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:46px;cursor:pointer;border:0;background:var(--soft);color:var(--ink);border-radius:99px;padding:8px 18px;font-weight:500}
+button.go,.goapp{background:var(--act);color:var(--on);font-weight:600}button:disabled{opacity:.5;cursor:default}
+.goapp{display:inline-block;border-radius:99px;padding:12px 24px;text-decoration:none}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+input,textarea,select{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:50px}
+textarea{resize:vertical;min-height:110px}label{display:block;font-size:14px;font-weight:500;color:var(--mute)}label input,label textarea,label output{margin-top:5px;font-weight:400;font-size:16px;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.head{justify-content:space-between;margin-bottom:16px}
+.note{color:var(--mute);font-size:14px}.warn{background:var(--hot);color:var(--hoton);border-radius:14px;padding:12px 16px;margin:12px 0}
+#inbox{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
+#list{display:grid;gap:8px}
+.item{display:block;width:100%;text-align:start;border-radius:18px;background:var(--soft);padding:14px 16px;font-weight:400}
+.item[aria-current=true]{box-shadow:inset 0 0 0 2px var(--act)}.item span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--mute);margin-top:4px}
+.item strong{display:flex;justify-content:space-between;gap:8px;font-weight:600}bdi{overflow-wrap:anywhere}
+.tag{font-size:13px;font-weight:500;border-radius:99px;padding:2px 11px;background:var(--bg);color:var(--mute);white-space:nowrap}.tag.hot{background:var(--hot);color:var(--hoton)}
+#thread{border:1.5px solid var(--line);border-radius:22px;padding:16px}
+#msgs{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0}
+#msgs p{margin:0;padding:10px 15px;border-radius:20px 6px 20px 20px;max-width:82%;background:var(--soft);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+#msgs p.me{background:var(--main);color:#fff;align-self:flex-end;border-radius:6px 20px 20px 20px}#msgs small{display:block;font-size:13px;opacity:.75}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.quick button{flex:none;font-size:14px;color:var(--act)}
+.card{background:var(--soft);border-radius:22px;padding:18px;margin-top:12px}.card p{margin:6px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.card button:not(.go){background:var(--bg)}
+.card .row h3{flex:1}.card .row h3+.note{flex:none}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.money div{background:var(--bg);border-radius:14px;padding:8px 12px;font-size:20px;font-weight:700;line-height:1.4}.money small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.money .due{background:var(--act);color:var(--on)}.money .due small{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+form{border:1.5px solid var(--line);border-radius:22px;padding:18px;margin-bottom:22px}
+output{display:flex;align-items:center;min-height:50px;padding:10px 14px;border-radius:14px;background:var(--act)}label output{color:var(--on);font-weight:700;font-size:18px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:4px}.dm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dm input{text-align:center;font-size:20px;font-weight:600}.days{margin-top:16px}.days .note{min-height:24px;margin-top:4px;color:var(--act);font-weight:600}#late p{margin:4px 0;font-weight:500}.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:99px;padding:4px;margin-bottom:12px}.seg button{background:none;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--act);color:var(--on);font-weight:600}.tot div{background:var(--soft);font-size:15px}@media(max-width:480px){.tot{grid-template-columns:1fr}.tot div{display:flex;justify-content:space-between;align-items:center;font-size:18px}}.plabel{font-weight:600;margin:16px 0 6px}#pimg{width:84px;height:108px;object-fit:cover;border-radius:14px}.pick{position:relative;display:inline-flex;align-items:center;min-height:46px;border-radius:99px;padding:8px 18px;background:var(--soft);color:var(--act);font-size:16px;font-weight:600;cursor:pointer}.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;min-height:0}.pick:focus-within{outline:3px solid var(--act)}.info{margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}.info p{flex:1}.shot{padding:0;border-radius:14px;overflow:hidden;flex:none;width:96px;height:124px}.shot img{width:100%;height:100%;object-fit:cover;display:block}#view img{display:block;width:100%;max-height:72vh;object-fit:contain;border-radius:14px}.today{background:var(--act);color:var(--on);border-radius:22px;padding:18px 20px}.today small,.today span{display:block;font-size:15px}.today strong{display:block;font-size:clamp(32px,9.5vw,60px);line-height:1.25}#ilist details{background:var(--soft);border-radius:18px;margin-top:10px;padding:4px 16px}#ilist summary{margin:0;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;list-style:none}#ilist summary::-webkit-details-marker{display:none}#ilist summary b{font-size:19px}#ilist summary i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--act)}#ilist p{margin:0;padding:8px 0;border-top:1px solid var(--line)}#iprev,#inext{font-size:14px;padding:8px 14px}summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--act);font-weight:500;margin-top:8px}
+dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);padding:22px;width:min(480px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
+#dtext{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px;max-height:45vh;overflow:auto;overflow-wrap:anywhere}
+#toast{position:fixed;z-index:3;bottom:18px;inset-inline:16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);border-radius:99px;padding:12px 18px;text-align:center}
+#back{display:none}.prof{color:inherit;display:inline-block;padding:8px 0;text-decoration-color:var(--act);text-underline-offset:5px}
+@media(max-width:760px){#inbox{display:block}#inbox.open #list,#inbox:not(.open) #thread{display:none}#back{display:inline-block}
+nav{position:fixed;z-index:2;bottom:0;inset-inline:0;margin:0;gap:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button,nav button[aria-selected=true]{flex:1;flex-direction:column;gap:2px;background:none;color:var(--mute);font-size:13px;font-weight:500;padding:6px 2px;border-radius:14px}nav button[aria-selected=true]{color:var(--act);font-weight:700}
+nav b{position:absolute;top:0;inset-inline-start:calc(50% + 4px)}main{padding-bottom:120px}#toast{bottom:92px}}
+.wait{animation:w .1s 3s both}@keyframes w{from{opacity:0}to{opacity:1}}</style></head><body>
+<header><div class="top"><h1>حجوزات أزياء مصطفى</h1><button id="leave" hidden style="font-size:14px">خروج</button></div>
+<nav role="tablist" id="nav" hidden><button role="tab" data-t="bookings"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>الحجوزات<b id="nb" hidden></b></button><button role="tab" data-t="income" id="tincome" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/></svg>الدخل</button></nav></header>
+<form id="login" hidden style="max-width:440px;margin:24px auto;width:calc(100% - 32px)"><h2>تسجيل الدخول</h2><p class="note">مرة وحدة بس، وبعدها يفتح مباشرة حتى بدون إنترنت.</p><div class="grid"><label for="lmail">الإيميل<input id="lmail" type="email" dir="ltr" autocomplete="username" required></label><label for="lpass">كلمة السر<input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label></div><p id="lerr" role="alert" style="color:var(--hoton)"></p><button class="go" id="lgo">دخول</button></form>
+<main id="app" hidden>
+<section id="bookings">
+ <div class="row head"><h2>سجل الحجوزات</h2><button class="go" id="badd">حجز جديد</button></div>
+ <form id="bform" hidden><h3 id="bft">حجز جديد</h3><div class="grid" style="margin-top:12px">
+ <label for="b-name">الاسم<input id="b-name" required></label><label for="b-phone">رقم الهاتف<input id="b-phone" type="tel" dir="ltr" style="text-align:right"></label>
+ <label for="b-price">المبلغ الكلي (بالألف)<input id="b-price" type="number" min="0" step="any" inputmode="decimal" required></label><label for="b-paid">المبلغ الواصل (بالألف)<input id="b-paid" type="number" min="0" step="any" inputmode="decimal"></label>
+ <label>المبلغ الباقي<output id="b-rest" for="b-price b-paid"></output></label></div><div class="grid days"><fieldset><legend>يوم التسليم</legend><div class="dm"><label for="d-from">اليوم<input id="d-from" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="25" required></label><label for="m-from">الشهر<input id="m-from" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="12"></label></div><div class="note" id="w-from"></div><input type="hidden" id="b-from"></fieldset><fieldset><legend>يوم الإرجاع</legend><div class="dm"><label for="d-to">اليوم<input id="d-to" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="25"></label><label for="m-to">الشهر<input id="m-to" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="12"></label></div><div class="note" id="w-to"></div><input type="hidden" id="b-to"></fieldset></div>
+ <div id="pbox" hidden><div class="plabel">صورة الفستان</div><div class="row"><img id="pimg" alt="صورة الفستان" hidden><label class="pick" for="p-file"><span id="ptext">ضيف صورة</span><input id="p-file" type="file" accept="image/*"></label><button type="button" id="pdel" hidden>شيل الصورة</button></div></div>
+ <label for="b-note" style="margin-top:12px">الملاحظات<textarea id="b-note" style="min-height:80px"></textarea></label>
+ <details id="more"><summary>تفاصيل الفستان (اختياري)</summary><div class="grid"><label for="b-piece">الموديل واللون<input id="b-piece" list="pieces" placeholder="مثلًا: ماروني تول"></label><datalist id="pieces"></datalist><label for="b-size">القياس<input id="b-size" inputmode="numeric"></label><label for="b-by">منو سجل الحجز<input id="b-by"></label></div></details>
+ <div class="warn" id="clash" hidden></div><div class="row" style="margin-top:12px"><button class="go" id="bsave">حفظ</button><button type="button" id="bcancel">إلغاء</button></div></form>
+ <div class="warn" id="sync" role="status" hidden></div><div class="warn" id="late" role="status" hidden></div><div class="seg"><button id="v-now" aria-pressed="true">الحالية</button><button id="v-old" aria-pressed="false">المسودة</button></div><div class="row"><input id="bq" type="search" placeholder="دور بالاسم أو الهاتف أو الموديل" aria-label="بحث بالحجوزات"></div><div class="note" id="bstat" style="margin-top:8px"></div><div id="blist"></div>
+</section>
+<section id="income" hidden>
+ <h2>دخل المحل</h2><p class="note" style="margin:4px 0 14px">الفلوس الواصلة من الحجوزات، محسوبة باليوم اللي انسجلت بيه.</p>
+ <div class="today"><small>دخل اليوم</small><strong id="iday"></strong><span id="idate"></span></div>
+ <div class="money tot"><div><small>آخر 7 أيام</small><span id="iweek"></span></div><div><small>هذا الشهر</small><span id="imonth"></span></div><div><small>الباقي الكلي</small><span id="iowed"></span></div></div>
+ <div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-top:22px"><button id="iprev" aria-label="الشهر السابق">السابق</button><h3 id="iname"></h3><button id="inext" aria-label="الشهر التالي">التالي</button></div>
+ <div id="ilist"></div>
+</section>
+</main>
+<dialog id="dlg"><h3 id="dtitle"></h3><p id="dtext"></p><div class="row"><button class="go" id="dyes"></button><button id="dalt" hidden></button><button id="dno">لا، ارجع</button></div></dialog>
+<dialog id="view"><img id="vimg" alt="صورة الفستان"><div class="row" style="margin-top:12px"><button id="vclose">سد الصورة</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script><script src="firebase-app-compat.js"></script><script src="firebase-auth-compat.js"></script><script src="firebase-firestore-compat.js"></script><script src="cloud.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),S={bookings:{}};let db=null,tab='bookings',editB=null,owner=false;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)};
+const day=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const dt=s=>{const[y,m,d]=String(s||'').split('-');return d?`\u2066${+d}/${+m}/${y}\u2069`:''};
+const badge=(i,n)=>{$(i).hidden=!n;$(i).textContent=n};
+const ask=(title,text,yes,alt)=>new Promise(r=>{const d=$('dlg');$('dtitle').textContent=title;$('dtext').textContent=text;$('dyes').textContent=yes;let ok=false;$('dyes').onclick=()=>{ok=true;d.close()};$('dalt').hidden=!alt;$('dalt').textContent=alt||'';$('dalt').onclick=()=>{ok='alt';d.close()};$('dno').onclick=()=>d.close();d.onclose=()=>r(ok);d.showModal();$('dno').focus()});
+function show(t){tab=t;for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==t;for(const b of $('nav').children)b.setAttribute('aria-selected',b.dataset.t===t)}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+
+// ---- bookings
+const norm=s=>String(s||'').trim().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/\s+/g,' ').toLowerCase();
+const F=['name','phone','piece','size','from','to','price','paid','note','by'];
+const num=v=>+String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,''),iso=(y,m,d)=>{const x=new Date(y,m-1,d);return x.getMonth()===m-1&&x.getDate()===d&&m>0&&d>0?day(x):''};
+const wd=s=>{const[y,m,d]=String(s||'').split('-');return d?['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date(y,m-1,d).getDay()]+' '+dt(s):''};
+const auto={from:true,to:true},showDay=k=>{const v=$('b-'+k).value;$('w-'+k).textContent=v?wd(v):$('d-'+k).value?'التاريخ مو صحيح':''};
+function putDay(k){const[,m,d]=$('b-'+k).value.split('-');$('d-'+k).value=d?+d:'';$('m-'+k).value=m?+m:'';auto[k]=!d;showDay(k)}
+function setDay(k){
+ const d=num($('d-'+k).value),now=new Date(),base=k==='to'&&$('b-from').value?$('b-from').value:day(now),[by,bm]=base.split('-').map(Number);let m=num($('m-'+k).value),v='';
+ if(!d){if(auto[k])$('m-'+k).value='';$('b-'+k).value='';return showDay(k)}
+ if(auto[k]||!m){for(let i=0;i<3&&!(v&&v>=base);i++){const x=new Date(by,bm-1+i,1);v=iso(x.getFullYear(),x.getMonth()+1,d)}if(v)$('m-'+k).value=+v.split('-')[1]}
+ else if(k==='to')v=iso(m<bm?by+1:by,m,d);
+ else{const gap=(new Date(by,m-1,d)-now)/864e5;v=iso(gap<-60?by+1:gap>300?by-1:by,m,d)}
+ $('b-'+k).value=v;showDay(k);
+}
+for(const k of['from','to']){$('d-'+k).addEventListener('input',()=>{setDay(k);if(k==='from'&&$('d-to').value)setDay('to')});$('m-'+k).addEventListener('input',()=>{auto[k]=!$('m-'+k).value;if(!auto[k])setDay(k);if(k==='from'&&$('d-to').value)setDay('to')})}
+const end=o=>o.to||o.from,rest=b=>Math.round(((+b.price||0)-(+b.paid||0))*100)/100;
+const r2=n=>Math.round(n*100)/100,sum=a=>r2(a.reduce((t,x)=>t+(+x.a||0),0)),money=n=>Math.round(n*1000).toLocaleString('en')+' دينار';
+const pays=b=>Array.isArray(b?.pays)?b.pays:+b?.paid?[{d:b.made?day(new Date(b.made)):b.from,a:+b.paid}]:[];
+function receipts(old,paid,d=day()){const l=pays(old).map(x=>({...x}));let n=r2((+paid||0)-sum(l));if(n>0)l.push({d,a:n});while(n<0&&l.length){const x=l.at(-1),c=Math.min(x.a,-n);x.a=r2(x.a-c);n=r2(n+c);if(x.a<=0)l.pop()}return l}
+let old=false;for(const[i,v]of[['v-now',false],['v-old',true]])$(i).onclick=()=>{old=v;drawB()};
+// ---- dress photo: shrunk on the phone, uploaded on save, its id kept in the booking
+let assets=null,shot=null,shotNew=false,shotUrl='',keep='',orig={};
+const src=id=>photoSrc(id);window.say=toast;window.sure=ask;let pt;addEventListener('photo',()=>{clearTimeout(pt);pt=setTimeout(()=>{drawB();if(keep&&!shot)drawP()},60)});
+function drawP(){const u=shotUrl||src(keep);$('pimg').hidden=$('pdel').hidden=!u;if(u)$('pimg').src=u;else $('pimg').removeAttribute('src');$('ptext').textContent=u?'غير الصورة':'ضيف صورة'}
+function setP(blob,id){if(shotUrl)URL.revokeObjectURL(shotUrl);shot=blob;shotUrl=blob?URL.createObjectURL(blob):'';keep=id||'';shotNew=false;drawP()}
+async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);return await new Promise((y,n)=>c.toBlob(b=>b?y(b):n(Error('empty')),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+$('p-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('ptext').textContent='دا نجهز الصورة…';try{setP(await shrink(f),keep);shotNew=true}catch{toast('هاي الصورة ما تنفتح. جرب صورة ثانية.');drawP()}};
+$('pdel').onclick=()=>setP(null,'');
+$('vclose').onclick=()=>$('view').close();$('view').onclick=e=>{if(e.target===$('view'))$('view').close()};
+const drop=id=>{if(id&&assets)assets.delete(id).catch(()=>{})};
+// ---- outbox: every change is kept on this phone first, then sent in order. It survives a lost connection and a reload.
+let srv={},mem=[],busy=false,noDb=false,localOk=true;const blobs=new Map(),urls=new Map();
+const ops=()=>{if(!localOk)return mem;try{return JSON.parse(localStorage.getItem('outbox')||'[]')}catch{return mem}};
+const keepOps=l=>{mem=l;try{localStorage.setItem('outbox',JSON.stringify(l));localOk=true}catch{localOk=false}};
+const setOp=(k,p)=>keepOps(ops().map(o=>o.k===k?{...o,...p}:o)),delOp=k=>keepOps(ops().filter(o=>o.k!==k)),uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>(x%36).toString(36)).join('');
+const idb=(mode,f)=>new Promise((y,n)=>{const q=indexedDB.open('dress-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onerror=()=>n(q.error);q.onsuccess=()=>{const t=q.result.transaction('p',mode),x=f(t.objectStore('p'));t.oncomplete=()=>{y(x.result);q.result.close()};t.onerror=t.onabort=()=>{n(t.error);q.result.close()}}});
+const putBlob=(k,b)=>{blobs.set(k,b);urls.set(k,URL.createObjectURL(b));return idb('readwrite',s=>s.put(b,k)).catch(()=>{})};
+const rmBlob=k=>{blobs.delete(k);if(urls.has(k))URL.revokeObjectURL(urls.get(k));urls.delete(k);idb('readwrite',s=>s.delete(k)).catch(()=>{})};
+const patch=(b,o)=>({...o.data,...(o.paid!=null?{paid:o.paid,pays:receipts(b,o.paid,o.d)}:{})});
+function rebuild(){
+ const m={...srv},l=ops();
+ for(const o of l){const b=m[o.id];
+  if(o.t==='set'){if(!b)m[o.id]={...o.data,_new:true}}else if(!b)continue;
+  else if(o.t==='del'){delete m[o.id];continue}
+  else if(o.t==='up')m[o.id]={...b,...patch(b,o)};
+  else m[o.id]={...b,_ph:o.k};
+  m[o.id]={...m[o.id],_wait:true}}
+ S.bookings=m;drawB();drawS();
+}
+function drawS(){
+ const l=ops(),bad=l.find(o=>o.bad),n=new Set(l.filter(o=>Date.now()-o.at>3000).map(o=>o.id)).size;
+ $('sync').hidden=!bad&&!n;
+ $('sync').textContent=bad?(bad.bad==='quota_exceeded'?'السجل مليان وما يقبل حجوزات جديدة.':'أكو حجز محفوظ بهذا التلفون بس، وما انرفع. تأكد إن حسابك مضاف.'):n?`${n===1?'حجز واحد محفوظ':n===2?'حجزين محفوظات':n+' حجوزات محفوظة'} بهذا التلفون، وتنرفع وحدها من يرجع الإنترنت. ${localOk?'تكدر تسد التطبيق عادي، وافتحه من يرجع الإنترنت.':'لا تسد التطبيق.'}`:'';
+}
+function push(...n){const l=ops();for(const o of n)l.push({k:uid(),at:Date.now(),d:day(),...o});keepOps(l);rebuild();flush();setTimeout(()=>{drawS();if(ops().some(o=>n.some(x=>x.id===o.id)&&!o.bad))toast('انحفظ بالتلفون، وينرفع من يرجع الإنترنت.')},3200)}
+const fresh=async id=>{const x=await db.doc('bookings/'+id).get();if(x.metadata?.fromCache)throw{code:'unavailable'};return x};
+async function send(o){
+ const ref=db.doc('bookings/'+o.id);
+ if(o.t==='set'){if(!(o.tried&&(await fresh(o.id)).exists)){setOp(o.k,{tried:1});await ref.set(o.data)}}
+ else if(o.t==='up'){const x=await fresh(o.id);if(!x.exists)return toast('حجز '+(o.name||'')+' محذوف، وما انحفظ التعديل.');await ref.update(patch(x.data(),o));if(o.drop)drop(o.drop)}
+ else if(o.t==='del'){await ref.delete();drop(o.drop)}
+ else{
+  let id=o.up;
+  if(!id){const b=blobs.get(o.k)||await idb('readonly',s=>s.get(o.k)).catch(()=>null);if(!b)return toast('صورة '+(o.name||'الفستان')+' ضاعت من التلفون. ضيفها مرة ثانية.');
+   if(!assets)throw{code:'unavailable'};
+   try{id=(await assets.upload(b,{type:'image/jpeg'})).id}catch(x){if(['too_large','unsupported_type','quota_or_state','invalid_request'].includes(x?.code)){rmBlob(o.k);return toast(x.code==='quota_or_state'?'الحجز محفوظ، بس الصورة ما انرفعت لأن المساحة مليانة.':'الحجز محفوظ، بس الصورة ما انقبلت.')}throw x}
+   if(!ops().some(q=>q.k===o.k))return drop(id);
+   setOp(o.k,{up:id})}
+  const x=await fresh(o.id);if(!x.exists)drop(id);else{await ref.update({photo:id});if(o.old)drop(o.old)}
+  rmBlob(o.k)}
+}
+async function flushAll(){
+ const stop=new Set();
+ for(;;){const o=ops().find(o=>!stop.has(o.k)&&!o.bad&&!ops().some(q=>q.bad&&q.id===o.id));if(!o)return;
+  try{await send(o);delOp(o.k);rebuild()}catch(x){if(['invalid_argument','quota_exceeded'].includes(x?.code)){setOp(o.k,{bad:x.code});drawS();continue}return}}
+}
+async function flush(){if(busy||!db||navigator.onLine===false||!ops().length)return;busy=true;try{await(navigator.locks?.request?navigator.locks.request('outbox',{ifAvailable:true},l=>l&&flushAll()):flushAll())}catch{}finally{busy=false}}
+addEventListener('online',flush);setInterval(()=>{drawS();flush()},8000);
+let mon=day().slice(0,7);const opened=new Set(),shift=(m,n)=>{const[y,k]=m.split('-').map(Number);return day(new Date(y,k-1+n,1)).slice(0,7)};
+const MN=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+function drawI(){
+ const all=Object.values(S.bookings),L=all.flatMap(b=>pays(b).map(x=>({...x,name:b.name}))),now=day(),w=new Date();w.setDate(w.getDate()-6);const wk=day(w),m=now.slice(0,7);
+ $('iday').textContent=money(sum(L.filter(x=>x.d===now)));$('idate').textContent=wd(now);$('iweek').textContent=money(sum(L.filter(x=>x.d>=wk&&x.d<=now)));$('imonth').textContent=money(sum(L.filter(x=>x.d.startsWith(m))));$('iowed').textContent=money(all.reduce((t,b)=>t+Math.max(0,rest(b)),0));
+ const by={};for(const x of L)if(x.d.startsWith(mon))(by[x.d]??=[]).push(x);const[y,k]=mon.split('-'),days=Object.entries(by).sort((a,b)=>b[0].localeCompare(a[0])),top=Math.max(1,...days.map(x=>sum(x[1])));
+ $('iname').textContent=MN[k-1]+' '+y;$('inext').disabled=mon>=m;
+ $('ilist').replaceChildren(...days.map(([d,v])=>{const e=el('details',{open:!opened.has(d)},el('summary',{},el('span',{textContent:wd(d)}),el('b',{textContent:money(sum(v))}),el('i',{style:`width:${Math.max(3,sum(v)/top*100)}%`})),...v.map(x=>el('p',{textContent:`${money(x.a)} من حجز ${x.name}`})));e.ontoggle=()=>opened[e.open?'delete':'add'](d);return e}));
+ $('ilist').append(el('p',{className:'note',style:days.length?'border:0;font-weight:600':'border:0',textContent:days.length?'مجموع الشهر: '+money(sum(Object.values(by).flat())):'ماكو فلوس مسجلة بهذا الشهر.'}));
+}
+$('iprev').onclick=()=>{mon=shift(mon,-1);drawI()};$('inext').onclick=()=>{mon=shift(mon,1);drawI()};
+const readB=()=>Object.fromEntries(F.map(k=>[k,$('b-'+k).value.trim()]));
+const clashes=(b,id)=>Object.entries(S.bookings).filter(([k,o])=>k!==id&&o.status!=='back'&&norm(o.piece)===norm(b.piece)&&norm(o.size)===norm(b.size)&&b.from&&((o.from<=end(b)&&end(o)>=b.from)||(o.status==='out'&&o.to&&o.to<day()&&o.to<b.from))).map(x=>x[1]);
+function check(){const b=readB(),over=rest(b)<0,wrong=($('d-from').value&&!b.from)||($('d-to').value&&!b.to),x=b.piece&&b.size?clashes(b,editB):[],bad=(b.from&&b.to&&b.to<b.from)||over||wrong;$('b-rest').textContent=b.price===''?'':rest(b)===0?'واصل كامل':rest(b)+' ألف';$('clash').hidden=!x.length&&!bad;$('clash').textContent=wrong?'اليوم أو الشهر مو صحيح.':over?'المبلغ الواصل أكثر من الكلي.':bad?'يوم الإرجاع قبل يوم التسليم.':x.length?'انتبه، نفس القطعة والقياس عند: '+x.map(o=>`${o.name} (${dt(o.from)}${o.to?' إلى '+dt(o.to):''})`).join('، '):'';return bad?'bad':x.length?'clash':''}
+function formB(id){editB=id;const b=S.bookings[id]||{};for(const k of F)$('b-'+k).value=b[k]??'';orig=Object.fromEntries([...F,'photo'].map(k=>[k,String(b[k]??'')]));setP(b._ph&&blobs.get(b._ph)||null,b.photo);putDay('from');putDay('to');$('bft').textContent=id?'تعديل الحجز':'حجز جديد';$('more').open=!!(b.piece||b.size);$('bform').hidden=false;if(!id)try{$('b-by').value=localStorage.getItem('by')||''}catch{}check();$('b-name').focus()}
+$('badd').onclick=()=>formB(null);$('bcancel').onclick=()=>$('bform').hidden=true;$('bform').oninput=check;$('bq').oninput=drawB;
+$('bform').onsubmit=async e=>{e.preventDefault();const s=check();if(s==='bad')return;if(!$('b-from').value)return toast('اكتب يوم التسليم.');if(noDb)return toast('الحفظ ما متوفر هسه.');if(S.bookings[editB]?.status==='back')return toast('هذا الحجز بالمسودة وما يتعدل.');
+ if(s==='clash'&&!await ask('القطعة محجوزة بنفس الوقت',$('clash').textContent,'أحفظ هم'))return;
+ const b=readB(),id=editB||uid(),cur=S.bookings[editB],was=cur?.photo||'',todo=[];try{localStorage.setItem('by',b.by)}catch{}
+ const gone=!shot&&!keep;
+ if(editB){const ch=Object.fromEntries(Object.entries(b).filter(([k,v])=>v!==orig[k])),o={t:'up',id,name:b.name};if('paid'in ch){o.paid=ch.paid;delete ch.paid}if(gone&&was){ch.photo='';o.drop=was}o.data=ch;if(o.paid!=null||Object.keys(ch).length)todo.push(o)}
+ else todo.push({t:'set',id,data:{...b,pays:receipts(null,b.paid),photo:'',status:'booked',made:Date.now()}});
+ if(cur?._ph&&(shotNew||gone)){delOp(cur._ph);rmBlob(cur._ph)}
+ if(shot&&shotNew){const k=uid();await putBlob(k,shot);todo.push({t:'photo',id,k,name:b.name,old:was})}
+ setP(null,'');$('bform').hidden=true;editB=null;$('bform').reset();if(todo.length)push(...todo);else rebuild();if(!(+b.paid))toast('انحفظ الحجز.')};
+const ST={booked:'محجوز',out:'عند الزبونة',back:'رجع الفستان'};
+function drawB(){
+ drawI();
+ const q=norm($('bq').value),now=day(),all=Object.entries(S.bookings),late=([,b])=>b.status!=='back'&&!!b.to&&b.to<now,due=([,b])=>b.status!=='back'&&b.to===now;
+ badge('nb',all.filter(late).length);
+ const al=all.filter(x=>late(x)||due(x)).sort((a,b)=>a[1].to.localeCompare(b[1].to));$('late').hidden=!al.length;
+ $('late').replaceChildren(...al.map(x=>{const b=x[1],n=Math.round((new Date(now)-new Date(b.to))/864e5);return el('p',{textContent:n?`حجز ${b.name} تأخر ${n===1?'يوم':n===2?'يومين':n<11?n+' أيام':n+' يوم'}، المفروض رجع ${wd(b.to)}.${b.phone?` الهاتف: \u2066${b.phone}\u2069`:''}`:`حجز ${b.name} المفروض يرجع اليوم.`})}));
+ $('pieces').replaceChildren(...[...new Set(all.map(x=>x[1].piece).filter(Boolean))].map(value=>el('option',{value})));
+ const nOld=all.filter(x=>x[1].status==='back').length;$('v-now').textContent=`الحالية (${all.length-nOld})`;$('v-old').textContent=`المسودة (${nOld})`;$('v-now').setAttribute('aria-pressed',!old);$('v-old').setAttribute('aria-pressed',old);
+ const v=all.filter(([,b])=>q?norm(F.map(k=>b[k]).join(' ')).includes(q):(b.status==='back')===old).sort((a,b)=>(a[1].status==='back')-(b[1].status==='back')||late(b)-late(a)||(old&&!q?-1:1)*String(a[1].from).localeCompare(String(b[1].from)));
+ $('blist').replaceChildren(...v.map(x=>{const[id,b]=x,left=rest(b),up=(status,paid)=>push({t:'up',id,name:b.name,data:status?{status}:{},...(paid!=null?{paid}:{})}),pic=b._ph?urls.get(b._ph):src(b.photo);
+  return el('article',{className:'card'},el('div',{className:'row'},el('h3',{textContent:b.name}),b._wait?el('span',{className:'tag wait',textContent:'ينتظر الإنترنت'}):null,el('span',{className:'tag'+(late(x)?' hot':''),textContent:late(x)?'تأخر إرجاعه':due(x)?'يرجع اليوم':ST[b.status]||'محجوز'})),
+   el('div',{className:'money'},...[['الكلي',b.price||0],['الواصل',b.paid||0],['الباقي',left>0?left:0]].map(([k,v],n)=>el('div',{className:n===2&&left>0?'due':''},el('small',{textContent:k}),v+' ألف'))),
+   el('div',{className:'info'},el('p',{textContent:['التسليم: '+wd(b.from),b.to&&'الإرجاع: '+wd(b.to),b.phone&&`الهاتف: \u2066${b.phone}\u2069`,b.piece&&'الفستان: '+b.piece+(b.size?'، قياس '+b.size:''),b.note&&'الملاحظات: '+b.note,b.by&&'سجله: '+b.by].filter(Boolean).join('\n')}),pic?(()=>{const im=el('img',{src:pic,alt:'فستان '+b.name,loading:'lazy'}),bt=el('button',{className:'shot',ariaLabel:'كبر صورة فستان '+b.name,onclick:()=>{$('vimg').src=pic;$('view').showModal()}},im);im.onerror=()=>bt.replaceWith(el('span',{className:'note',textContent:'الصورة ما تفتح'}));return bt})():null),
+   el('div',{className:'row'},left>0?el('button',{className:'go',textContent:'استلمت الباقي',onclick:async()=>{if(await ask('استلمت الباقي من '+b.name+'؟',money(left)+' تنضاف لدخل اليوم.','إي، استلمته'))up('',String(b.price))}}):null,b.status==='booked'?el('button',{textContent:'سلمنا الفستان',onclick:()=>up('out')}):null,b.status==='out'||(b.status==='booked'&&late(x))?el('button',{textContent:'استلمنا الفستان',onclick:async()=>{let full=false;if(left>0){const a=await ask('استلمنا الفستان من '+b.name,'الباقي عليها '+money(left)+'. استلمتوا المبلغ هم؟','إي، استلمنا الفستان والباقي','الفستان بس');if(!a)return;full=a===true}up('back',full?String(b.price):null);toast((full?money(left)+' انضافت لدخل اليوم، و':'')+'راح حجز '+b.name+' للمسودة.')}}):null,b.status==='back'&&owner?el('button',{textContent:'رجعه للحالية',onclick:()=>up('out')}):null,b.status==='back'?null:el('button',{textContent:'تعديل',onclick:()=>formB(id)}),el('button',{hidden:!owner&&!b._new,textContent:'حذف',onclick:async()=>{if(await ask('تحذف هذا الحجز؟',b.name+'، '+dt(b.from)+(+b.paid?`\nينحذف هم ${money(+b.paid)} من الدخل.`:''),'إي، احذفه')){const mine=ops().filter(o=>o.id===id),un=mine.find(o=>o.t==='set'&&(!o.tried||o.bad));if(b._ph){delOp(b._ph);rmBlob(b._ph)}keepOps(ops().filter(o=>o.id!==id||o.t==='set'&&!un));if(un)rebuild();else push({t:'del',id,name:b.name,drop:b.photo})}}})))}));
+ if(!v.length)$('blist').append(el('p',{className:'note',textContent:q?'ماكو حجز بهذا البحث.':old?'المسودة فارغة. من تضغط "استلمنا الفستان" ينتقل الحجز لهنا.':all.length?'ماكو حجوزات حالية.':'بعد ماكو حجوزات. سجل أول حجز، والتطبيق ينبهك إذا نفس القطعة محجوزة أو تأخر إرجاعها.'}));
+}
+
+const keys=[...F.map(k=>'b-'+k),'d-from','m-from','d-to','m-to'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({tab,editB,auto,orig,keep,old,open:!$('bform').hidden,f:Object.fromEntries(keys.map(k=>[k,$(k).value]))}));
+function start(o){
+ if(o?.f)for(const k of keys)$(k).value=o.f[k]??'';editB=o?.editB??null;Object.assign(auto,o?.auto);orig=o?.orig||{};old=!!o?.old;setP(null,o?.keep);showDay('from');showDay('to');$('bform').hidden=!o?.open;show(o?.tab||'bookings');check();keepOps(ops().map(({bad,...o})=>o));rebuild();for(const o of ops())if(o.t==='photo'&&!blobs.has(o.k))idb('readonly',s=>s.get(o.k)).then(b=>{if(b){blobs.set(o.k,b);urls.set(o.k,URL.createObjectURL(b));rebuild()}}).catch(()=>{});
+ if(!window.claude?.use){$('bstat').textContent='';return}
+ const who=claude.use('user').then(async u=>{owner=(await u?.isOwner())??false;$('tincome').hidden=$('nav').hidden=!owner;if(!owner&&tab==='income')show('bookings');drawB()}).catch(()=>{});
+ claude.use('assets').then(a=>{assets=a;$('pbox').hidden=!a;flush()}).catch(()=>{});
+ claude.use('db').then(async d=>{await who;db=d;noDb=!d;flush();if(!d){$('bstat').textContent='سجل دخولك من جديد.';return}
+  $('bstat').textContent='دا نفتح السجل…';const slow=setTimeout(()=>$('bstat').textContent='ماكو إنترنت. هاي آخر نسخة محفوظة بالتلفون، وتكدر تشتغل عليها.',10000);
+  let seen=null;d.collection('bookings').onSnapshot(s=>{if(!s.metadata.fromCache||seen){const nx={};for(const x of s.docs){const b=x.data(),t=sum(pays(b));nx[x.id]=t;if(seen&&t>(seen[x.id]||0))toast(`${money(t-(seen[x.id]||0))} دخلت من حجز ${b.name}.`)}seen=nx}srv=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));if(!s.metadata.fromCache){clearTimeout(slow);$('bstat').textContent=''}rebuild()},()=>{clearTimeout(slow);$('bstat').textContent='ما ينفتح السجل. تأكد إن حسابك مضاف.'});
+ });
+ let today=day();setInterval(()=>{if(day()!==today){today=day();drawB()}},60000);
+}
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
